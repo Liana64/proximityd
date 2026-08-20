@@ -1,0 +1,17 @@
+[package]
+name = "proximityd"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+
+[dependencies]
+anyhow = "1"
+bluer = { version = "0.17", features = ["bluetoothd"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt", "signal", "time"] }
+toml = "0.8"
+
+[profile.release]
+lto = true
+strip = true
